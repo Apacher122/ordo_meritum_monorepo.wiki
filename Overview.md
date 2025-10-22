@@ -1,0 +1,1 @@
+Ordo Meritum is a job application co-pilot that is designed to assist in navigating the job application process. It functions as an application tracker, resume/cover letter revision tool, and a job match analyzer.

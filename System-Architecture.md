@@ -1,4 +1,4 @@
-Ordo Meritum is designed with a service-oriented architecture that consists of several key components that work together to deliver its features.
+Ordo Meritum is designed with a service-oriented architecture comprising several key components that work together to deliver its features.
 
 # Architecture Diagram
 
@@ -6,11 +6,11 @@ Ordo Meritum is designed with a service-oriented architecture that consists of s
 
 # Core Components
 
-* ```Electron Frontend```: A desktop app built using Electron and React. This is the primary user interface for the platform.
-* ```Go Server```: The monolithic backend service written in **Go** (soon to be split into full microservices). This mainly handles the core business logic, authentication, encryption/decryption, user data management, database interactions, and communications with other services. It integrates with various LLM providers to provide AI-powered features.
-* ```Documents Service```: A microservice written in TypeScript that is responsible for handling the generation and processing of documents from LaTeX to PDF.
-* ```Kafka```: The nervous system of the system that enables asynchronous communication between my Go server and Documents Service. This decouples my services and allows for a more scalable and resilient architecture as I continue to break apart my monolith.
-* ```Zookeeper```: A centralized service that maintains config information, provides distributed synchronization, and provides group services for the Kafka cluster.
+* **Electron Frontend**: A cross-platform desktop application built with Electron, React, and TypeScript.
+* **Go Server**: The central intelligence of the platform. It manages model-agnostic LLM orchestration, RSA-AES security middleware, and core business logic.
+* **Documents Service**: A specialized TypeScript microservice dedicated to LaTeX-to-PDF compilation. It operates as a background worker to ensure the main API remains responsive
+* **Redpanda (Kafka-compatible)**: The high-performance streaming "nervous system" that enables asynchronous communication between my Go server and Documents Service. This decouples my services, enabling a more scalable and resilient architecture as I continue to decompose my monolith.
+* **Azure Infrastructure**: Orchestrates the containerized Go and Node.js services for high availability and cloud scaling.
 
 ***
 
@@ -37,7 +37,7 @@ Ordo Meritum carefully leverages LLMs to provide several of its core features. T
 
 # 2. Security: RSA-AES Hybrid Cryptography
 
-Ordo Meritum uses a hybrid encryption scheme to create a secure line of communication between the client and backend. This is all done through combining the strengths of both asymmetric (RSA) and symmetric (AES) cryptography.
+Ordo Meritum uses a hybrid encryption scheme to establish a secure channel between the client and the backend. This is achieved by combining the strengths of asymmetric (RSA) and symmetric (AES) cryptography.
 
 ## 2.1 Key Exchanging/Encryption Processes
 
@@ -58,7 +58,7 @@ The purpose of this hybrid approach was to ensure secure data transmission even 
 
 ## 3.1 The Go Backend Server
 
-The ```Go Backend Server``` is the heart of Ordo Meritum, built as a robust and performant backend service using Go, designed to handle the core functions of the application.
+The Go Backend Server is the heart of Ordo Meritum, built as a robust, high-performance backend service in Go to handle the application's core functions.
 
 ### Responsibilities
 
@@ -80,7 +80,7 @@ The ```Go Backend Server``` is the heart of Ordo Meritum, built as a robust and 
 
 ## 3.2 Documents Service (Microservice)
 
-The ```Documents Service``` handles all LaTeX compilation.
+The ``Documents Service `` handles all LaTeX compilation.
 
 ### Responsibilities
 
@@ -95,7 +95,7 @@ The ```Documents Service``` handles all LaTeX compilation.
 
 ## 3.3 Electron Frontend (Client)
 
-The user-facing component (obviously). This platform provides a rich and interactive desktop experience inspired by Warhammer 40k cogitators (and yes, the name of this platform is 40k-inspired, too).
+The user-facing component (obviously). This platform provides a rich, interactive desktop experience inspired by Warhammer 40k cogitators (and yes, the platform's name is 40k-inspired, too).
 
 ### Responsibilities:
 
@@ -116,14 +116,12 @@ The user-facing component (obviously). This platform provides a rich and interac
 
 # 4. Communication Flow
 
-The services within Ordo Meritum communicate through a combo of synchronous RESTful API calls and asynchronous messaging with Kafka.
+The services within Ordo Meritum communicate via a combination of synchronous RESTful API calls and asynchronous messaging via Kafka.
 
-## 4.1 Frontend to Backend Communication
+## 4.1 Synchronous (REST/WebSockets)
 
-The ``Electron Frontend`` communicates with the ``Go Backend`` primarily through **RESTful API calls**. If real-time communication is required, a **WebSocket** communication is established, allowing for bidirectional communication between the server and client.
+The Electron client interacts with the Go server via REST for standard CRUD operations and WebSockets/SSE for real-time progress updates on document compilation.
 
-## 4.2 Backend to Microservice Communication
+## 4.2 Asynchronous (Redpanda)
 
-The communication between the ``Go Backend`` and the ``Documents Microservice`` is handled asynchronously through Kafka. When a user submits a request for document generation, the server publishes a message to a Kafka topic. The ``Documents Microservice`` subscribes to this topic and consumes the message, processes the request, and then publishes the result to another Kafka topic, which, in return, is consumed by the server.
-
-This asynchronous approach is necessary to ensure that the main backend service is not blocked by long running document generation tasks.
+To prevent long-running LaTeX tasks from blocking the API, the Go server produces a latex_compilation_request to a Redpanda topic. The Documents Service consumes this, compiles the PDF, and produces a latex_compilation_result back to the server upon completion.

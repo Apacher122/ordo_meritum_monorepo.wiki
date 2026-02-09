@@ -70,13 +70,13 @@ The Go Backend Server is the heart of Ordo Meritum, built as a robust, high-perf
 
 ### Key Tech & Libraries:
 
-* **Go**: The primary programming language for the backend.
+* ```Go```: The primary programming language for the backend.
 * ```gorilla/mux```: URL router and dispatcher for Go.
 * ```pgx```/```pq``` & ```sqlx```: Libraries for interacting with the PostgreSQL DB.
 * ```kafka-go```: The Kafka client for Go.
 * ```firebase.google.com/go/v4```: Firebase Admin SDK (Go). Used for authentication.
 * ```uber-go/fx```: Dependency injection framework for Go (not actually Uber :/ )
-* **LLM Integration***: Various LLMs are at the user's disposal so long as they have an API Key for it.
+* ```LLM Integration```: Various LLMs are at the user's disposal so long as they have an API Key for it.
 
 ## 3.2 Documents Service (Microservice)
 

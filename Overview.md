@@ -2,7 +2,8 @@ Ordo Meritum is a job application co-pilot that is designed to assist in navigat
 
 The core functionality of Ordo Meritum revolves around Firebase authorization, secure communication through RSA-AES encryption, user data management, application tracking, proofreading and reviewing application documents (i.e., resumes), and providing analytical insights into a job seeker's alignment with a particular job role. A key feature of this application is its careful use of LLMs to leverage the strengths of AI as a summarizer, proofreader, research assistant, and document parser.
 
-The Tech Stack:
+# The Tech Stack:
+
 * Backend: Go
 * Microservice: TypeScript
 * Frontend: Electron/React
